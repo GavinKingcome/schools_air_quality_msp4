@@ -248,7 +248,7 @@ class Command(BaseCommand):
         self.stdout.write('\n' + '-' * 50)
         self.stdout.write('Methodology:')
         self.stdout.write('  • DIRECT: sensor reading used as measured at the school')
-        self.stdout.write('  • ADJUSTED: LAEI baseline x (sensor now / sensor yearly average)')
+        self.stdout.write('  • ADJUSTED: sensor now x (LAEI at the school / LAEI at the sensor)')
         self.stdout.write('  • LAEI ONLY: modelled 2022 annual average')
 
         if dry_run:

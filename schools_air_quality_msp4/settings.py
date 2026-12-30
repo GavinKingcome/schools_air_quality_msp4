@@ -153,7 +153,7 @@ LOGIN_REDIRECT_URL = '/map/'
 LOGOUT_REDIRECT_URL = '/'
 
 # Method for calculating reading.
-ESTIMATE_METHOD = 'third'    # value = sensor *(median laei at sensor/laei at school)
+ESTIMATE_METHOD = 'third'    # sensor now x (LAEI at the school / LAEI at the sensor)
 
 # =============================================================================
 # CELERY CONFIGURATION
