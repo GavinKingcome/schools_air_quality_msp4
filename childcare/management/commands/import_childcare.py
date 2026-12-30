@@ -27,6 +27,10 @@ REQUIRED_COLS = [
     "Provider type",
     "Individual register combinations",
     "Places",
+    "Provider address line 1",
+    "Provider address line 2",
+    "Provider address line 3",
+    "Provider town",
     "Postcode",
     "Local authority",
     "lat",
@@ -85,6 +89,10 @@ class Command(BaseCommand):
                         "provider_type": PROVIDER_TYPE_MAP[getval(row, df, "Provider type")],
                         "register_combination": none_to_blank(row, df, "Individual register combinations"),
                         "places": int_or_none(getval(row, df, "Places")),
+                        "address_line_1": none_to_blank(row, df, "Provider address line 1"),
+                        "address_line_2": none_to_blank(row, df, "Provider address line 2"),
+                        "address_line_3": none_to_blank(row, df, "Provider address line 3"),
+                        "town": none_to_blank(row, df, "Provider town"),
                         "postcode": none_to_blank(row, df, "Postcode"),
                         "borough": getval(row, df, "Local authority"),
                         "latitude": float_or_none(getval(row, df, "lat")),
@@ -103,6 +111,8 @@ class Command(BaseCommand):
 
             self.stdout.write(f"created {created}, updated {updated}, "
                               f"total in DB {ChildcareSetting.objects.count()}")
+            with_address = ChildcareSetting.objects.exclude(address_line_1='').count()
+            self.stdout.write(f"settings with an address: {with_address}")
 
             if options["dry_run"]:
                 transaction.set_rollback(True)

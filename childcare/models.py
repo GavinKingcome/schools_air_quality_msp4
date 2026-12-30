@@ -26,6 +26,12 @@ class ChildcareSetting(models.Model):
                                             help_text='EYR only / EYR-CCR / ALL')
     places = models.IntegerField(null=True, blank=True)
 
+    # Address, as published by Ofsted. Blank for home-based providers (withheld).
+    address_line_1 = models.CharField(max_length=255, blank=True)
+    address_line_2 = models.CharField(max_length=255, blank=True)
+    address_line_3 = models.CharField(max_length=255, blank=True)
+    town = models.CharField(max_length=100, blank=True)
+
     # Location. Null for home-based providers.
     postcode = models.CharField(max_length=10, blank=True)
     borough = models.CharField(max_length=100)
@@ -57,6 +63,12 @@ class ChildcareSetting(models.Model):
 
     def __str__(self):
         return self.name or f'Home-based provider {self.urn}'
+
+    @property
+    def address(self) -> str:
+        """The address lines and town as one line, e.g. '33 East Dulwich Grove, London'."""
+        parts = [self.address_line_1, self.address_line_2, self.address_line_3, self.town]
+        return ', '.join(p for p in parts if p)
 
     @property
     def is_mappable(self) -> bool:

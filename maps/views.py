@@ -130,6 +130,7 @@ def map_view(request):
             'name': c.name,
             'provider_type': c.get_provider_type_display(),
             'places': c.places,
+            'address': c.address,
             'postcode': c.postcode,
             'borough': c.borough,
             'latitude': c.latitude,
