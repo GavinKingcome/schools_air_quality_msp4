@@ -70,7 +70,10 @@ class Command(BaseCommand):
 
         is_primary = df["PhaseOfEducation (name)"] == "Primary"
         is_early = df["has_pre_reception_provision"] == "True"
-        df = df[is_primary | is_early]
+                # Junior schools (starting at 7) count as primary in GIAS, but have
+        # no early years children. A blank age is kept, not dropped.
+        starts_at_7 = pd.to_numeric(df["StatutoryLowAge"], errors="coerce") >= 7
+        df = df[(is_primary & ~starts_at_7) | is_early]
 
         if len(df) < MIN_ROWS:
             raise CommandError(f"Only {len(df)} schools - below floor of {MIN_ROWS}.")
